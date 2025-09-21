@@ -25,6 +25,13 @@ io.on("connection", (socket) => {
 
   });
 
+  socket.on("getPlayerList", ({ roomId }) => {
+  if (rooms[roomId]) {
+    socket.emit("playerList", rooms[roomId]);
+  }
+});
+
+
   socket.on("playWord", ({ roomId, nickname, word }) => {
     io.to(roomId).emit("message", `${nickname} played: ${word}`);
   });

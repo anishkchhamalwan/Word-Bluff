@@ -4,6 +4,15 @@ import socket from "../socket";
 export default function GameScreen({ roomId, nickname }) {
   const [messages, setMessages] = useState([]);
   const [word, setWord] = useState("");
+  const [players, setPlayers] = useState([]);
+
+  useEffect(() => {
+    socket.on("playerList", (list) => setPlayers(list));
+    socket.emit("getPlayerList", { roomId });
+
+    return () => socket.off("playerList");
+  }, []);
+
 
   useEffect(() => {
     socket.on("message", (msg) => setMessages((prev) => [...prev, msg]));
@@ -19,6 +28,13 @@ export default function GameScreen({ roomId, nickname }) {
   return (
     <div>
       <h2>Game Room {roomId}</h2>
+
+      <ol>
+        {players.map((p, i) => (
+          <li key={i}>{p}</li>
+        ))}
+      </ol>
+
       <input
         type="text"
         value={word}
@@ -26,6 +42,7 @@ export default function GameScreen({ roomId, nickname }) {
         placeholder="Enter a word"
       />
       <button onClick={playWord}>Play</button>
+      
       <ul>
         {messages.map((m, i) => <li key={i}>{m}</li>)}
       </ul>

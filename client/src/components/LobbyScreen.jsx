@@ -12,17 +12,20 @@ export default function LobbyScreen({ setScreen, roomId, nickname, isCreator }) 
   const startGame = () => {
     if (isCreator) {
       socket.emit("startGame", { roomId });
-      setScreen("game");
+      //setScreen("game");
     }
   };
 
-  useEffect(() => {
-  socket.on("gameStarted", () => {
-    setScreen("game");  // move to Game screen
-  });
 
-  return () => socket.off("gameStarted");
-}, [setScreen]);
+  useEffect(() => {
+    socket.on("gameStarted", () => {
+      setScreen("game");  // <-- switch to GameScreen
+    });
+
+    return () => socket.off("gameStarted");
+  }, [setScreen]);
+
+
 
   return (
     <div>
